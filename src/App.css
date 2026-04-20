@@ -1,0 +1,44 @@
+/* App.css */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f8fafc; /* Slightly lighter background for a modern look */
+  color: #1e293b;
+}
+
+.dashboard-container {
+  display: grid;
+  /* CHANGE: Left column is now wider (min 500px), right column takes remaining space */
+  grid-template-columns: minmax(500px, 1fr) 2fr; 
+  gap: 50px; /* CHANGE: More space between Form and List */
+  padding: 50px; /* CHANGE: More padding around the edges */
+  max-width: 1600px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  /* Keeps the form pinned to the top if list is long */
+  justify-content: flex-start; 
+}
+
+.main-section {
+  /* Ensures the list fills the available height */
+  height: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+  .dashboard-container {
+    grid-template-columns: 1fr; /* Stack on medium screens */
+    gap: 40px;
+    padding: 30px;
+  }
+}
